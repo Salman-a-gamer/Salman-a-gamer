@@ -1,17 +1,36 @@
-# 💫 About Me:
-Diligent spirit following his diverse passions from tech to creative writing<br>IT Undergrad
+[![Terminal profile for Salman Imran Syed with a Jetson JetRacer and six predicted waypoints. Open the portfolio.](assets/profile.svg)](https://salmanimransyed.com/)
 
+[Portfolio](https://salmanimransyed.com/) · [GitHub](https://github.com/Salman-a-gamer) · [LinkedIn](https://www.linkedin.com/in/salman-imran-syed/) · [Email](mailto:salmanimransyed@gmail.com)
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/salman-imran-syed) [![Medium](https://img.shields.io/badge/Medium-12100E?logo=medium&logoColor=white)](https://medium.com/@salmanimransyed) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/SalmanImranSyed) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:salmanimransyed@gmail.com) 
+## ![Selected projects](assets/projects.svg)
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![LaTeX](https://img.shields.io/badge/latex-%23008080.svg?style=for-the-badge&logo=latex&logoColor=white) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![PowerShell](https://img.shields.io/badge/PowerShell-%235391FE.svg?style=for-the-badge&logo=powershell&logoColor=white) ![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-%23000000.svg?style=for-the-badge&logo=notion&logoColor=white) ![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?style=for-the-badge&logo=firefox&logoColor=#FF7139) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=salman-a-gamer&theme=dark&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://streak-stats.demolab.com/?user=salman-a-gamer&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=salman-a-gamer&theme=dark&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+| Project | Implementation and results |
+| :--- | :--- |
+| **JetRacer** · Edge inference | The model predicts six waypoints from a camera frame. During testing on the JetRacer at NIT Warangal, the early waypoint model ran at roughly **1 FPS**. A revised base model and native TensorRT inference brought throughput to **about 30 FPS**. [Hardware and test captures](https://salmanimransyed.com/#research) |
+| **Sahi-GST** · Invoice review | Users confirm invoice fields before the application checks GST identifiers and arithmetic. Browser OCR and manual entry keep documents away from cloud AI. The public demo also supports Gemini extraction on synthetic invoices and explains findings in English, Hindi, and Telugu. [Live demo](https://sahi-gst-d511.vercel.app/) · [Source](https://github.com/Salman-a-gamer/Sahi-GST) |
+| **FSDrive** · Trajectory planning | A single-GPU reimplementation connects nuScenes-mini, visual token extraction, LoRA fine-tuning, and vLLM inference. In evaluation, Qwen2-VL returned bounding boxes where the planner expected waypoint tokens. [Research notes](https://salmanimransyed.com/#research) |
+| **Gesture anticipation** · Sequence data | A motion-triggered recorder captures hand landmarks before a rock-paper-scissors reveal. A finger-geometry classifier handles variations of paper and scissors that the built-in recognizer missed. [Project overview](https://salmanimransyed.com/#projects) |
 
----
+## ![Technical skills](assets/skills.svg)
 
-<!-- Gotta thank ma pals at https://gprm.itsvg.in -->
+| Area | Stack |
+| :--- | :--- |
+| Languages | Python · JavaScript · TypeScript · C · Java · SQL · Bash |
+| Vision and ML | PyTorch · TensorFlow · OpenCV · scikit-learn · MediaPipe · Hugging Face |
+| Data | NumPy · pandas · Matplotlib |
+| Web | React · Next.js · Django · PostgreSQL |
+| Embedded | NVIDIA Jetson Nano · JetRacer · Arduino |
+| Development and hosting | Git · Linux · SSH · Google Colab · Kaggle · Vercel · Netlify |
+
+## ![Currently learning](assets/learning.svg)
+
+**Vision-language driving** — How do training and inference choices affect whether a model produces usable waypoint tokens?
+
+**Gesture sequence modeling** — How much hand motion is enough to predict a move before the reveal, and does the prediction hold for a new participant?
+
+## ![Technical achievements](assets/awards.svg)
+
+| Event | Organization or program | Result |
+| :--- | :--- | :--- |
+| TRICITY AI Hackathon · 2026 | Centle | **1st place** for Sahi-GST, built by a two-person team in 24 hours |
+| Web Development Competition | CODE 4 KITSW | **1st prize** |

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="42"
+ viewBox="0 0 500 42" role="img" aria-label="skills">
+ <rect width="500" height="42" rx="6" fill="#0d1117"/>
+ <path d="M14 16l6 5-6 5" fill="none" stroke="#34d399" stroke-width="2"/>
+ <text x="32" y="27" font-family="monospace" font-size="18" fill="#7dd3fc">~/<tspan fill="#e6edf3">skills</tspan></text>
+ <path d="M278 21h159" stroke="#30363d"/>
+ <g fill="#F2B705"><rect x="447" y="19" width="4" height="4" fill="#F2B705" /><rect x="454" y="19" width="4" height="4" fill="#F2B705" /><rect x="461" y="19" width="4" height="4" fill="#F2B705" /><rect x="468" y="19" width="4" height="4" fill="#F2B705" /><rect x="475" y="19" width="4" height="4" fill="#F2B705" /><rect x="482" y="19" width="4" height="4" fill="#F2B705" /></g>
+</svg>
