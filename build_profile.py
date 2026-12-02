@@ -175,20 +175,41 @@ for section, title in (("projects", "projects"), ("skills", "skills"),
     output.with_name(f"{section}.svg").write_text(strip, encoding="utf-8")
 
 # Local SVG labels retain terminal colors under both GitHub themes.
-def label(text, color, size):
-    width = round(len(text) * size * 0.62 + 18)
-    height = size + 4
+def label(text, color, size, description=""):
+    # Align an inline image's bottom edge with the adjacent text baseline.
+    linked = not description
+    full_text = text if linked else f"{text} · {description}"
+    width = round(len(full_text) * size * 0.61 + 4)
+    height = size + 1
     filename = text.lower().replace("~/", "").replace(" ", "-") + ".svg"
     asset_dir = output.parent / "labels"
     asset_dir.mkdir(exist_ok=True)
+    detail = f'<tspan fill="{TEXT}"> · {escape(description)}</tspan>' if description else ""
+    decoration = ' text-decoration="underline"' if linked else ""
     (asset_dir / filename).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
-        f'<rect width="{width}" height="{height}" rx="4" fill="{BG}"/>'
-        f'<text x="2" y="{size}" font-family="monospace" font-size="{size}" fill="{color}">{escape(text)}</text></svg>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
+        f'<rect width="100%" height="100%" rx="2" fill="{BG}"/>'
+        f'<text x="1" y="{size-2}" font-family="monospace" font-size="{size}" fill="{color}"{decoration}>{escape(text)}{detail}</text></svg>',
         encoding="utf-8")
 
 for name in ("~/Portfolio", "~/Resume", "~/LinkedIn", "~/Email", "Hardware and test captures",
              "Live demo", "Source", "Research notes", "Project overview"):
     label(name, GREEN, 14)
-for name in ("JetRacer", "Sahi-GST", "FSDrive", "Gesture anticipation"):
-    label(name, ACCENT, 15)
+for name, detail in (("JetRacer", "Edge inference"), ("Sahi-GST", "Invoice review"),
+                     ("FSDrive", "Trajectory planning"), ("Gesture anticipation", "Sequence data")):
+    label(name, ACCENT, 15, detail)
+
+# All artwork on the nameplate is typeset from ASCII characters.
+wordmark = r"""  _________      .__
+ /   _____/____  |  |   _____ _____    ____
+ \_____  \\__  \ |  |  /     \\__  \  /    \
+ /        \/ __ \|  |_|  Y Y  \/ __ \|   |  \
+/_______  (____  /____/__|_|  (____  /___|  /
+        \/     \/           \/     \/     \/"""
+def ascii_lines(source, x, y, size, step, color):
+    return "".join(f'<text x="{x}" y="{y+i*step}" font-size="{size}" fill="{color}">{escape(line)}</text>'
+                   for i,line in enumerate(source.splitlines()))
+card = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="166" viewBox="0 0 1040 166">
+<rect width="1040" height="166" rx="8" fill="{BAR}"/>
+<g font-family="monospace" xml:space="preserve">{ascii_lines(wordmark, (1040 - max(map(len, wordmark.splitlines())) * 22 * .602) / 2, 30, 22, 22, TEXT)}</g></svg>'''
+output.with_name("name-card.svg").write_text(card, encoding="utf-8")
