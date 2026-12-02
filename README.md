@@ -1,4 +1,4 @@
-<img src="assets/salman-lettering.png" width="1338" height="459" alt="Salman in cyan ASCII lettering on black">
+<img src="assets/salman-lettering.png" width="1715" height="274" alt="Salman in green ASCII lettering on black">
 
 <img src="assets/profile.svg" width="1040" height="580" alt="Salman Imran Syed — JetRacer neofetch profile">
 
