@@ -1,4 +1,4 @@
-<img src="assets/profile.svg" width="980" height="580" alt="Salman Imran Syed — JetRacer neofetch profile">
+<img src="assets/profile.svg" width="1040" height="580" alt="Salman Imran Syed — JetRacer neofetch profile">
 
 <p align="center">
   <a href="https://salmanimransyed.com/"><img align="middle" src="assets/labels/portfolio.svg" alt="~/Portfolio"></a> ·
@@ -11,23 +11,37 @@
 
 <img align="middle" src="assets/labels/jetracer.svg" alt="JetRacer"> · Edge inference
 
-The model predicts six waypoints from a camera frame. During testing on the JetRacer at NIT Warangal, the early waypoint model ran at roughly **1 FPS**. A revised base model and native TensorRT inference brought throughput to **about 30 FPS**. <a href="https://salmanimransyed.com/#research"><img align="middle" src="assets/labels/hardware-and-test-captures.svg" alt="Hardware and test captures"></a>
+> The model predicts six waypoints from a camera frame. During testing on the JetRacer at NIT Warangal, the early waypoint model ran at roughly **1 FPS**. A revised base model and native TensorRT inference brought throughput to **about 30 FPS**. <a href="https://salmanimransyed.com/#research"><img align="middle" src="assets/labels/hardware-and-test-captures.svg" alt="Hardware and test captures"></a>
 
 <img align="middle" src="assets/labels/sahi-gst.svg" alt="Sahi-GST"> · Invoice review
 
-Users confirm invoice fields before the application checks GST identifiers and arithmetic. Browser OCR and manual entry keep documents away from cloud AI. The public demo also supports Gemini extraction on synthetic invoices and explains findings in English, Hindi, and Telugu. <a href="https://sahi-gst-d511.vercel.app/"><img align="middle" src="assets/labels/live-demo.svg" alt="Live demo"></a> · <a href="https://github.com/Salman-a-gamer/Sahi-GST"><img align="middle" src="assets/labels/source.svg" alt="Source"></a>
+> Users confirm invoice fields before the application checks GST identifiers and arithmetic. Browser OCR and manual entry keep documents away from cloud AI. The public demo also supports Gemini extraction on synthetic invoices and explains findings in English, Hindi, and Telugu. <a href="https://sahi-gst-d511.vercel.app/"><img align="middle" src="assets/labels/live-demo.svg" alt="Live demo"></a> · <a href="https://github.com/Salman-a-gamer/Sahi-GST"><img align="middle" src="assets/labels/source.svg" alt="Source"></a>
 
 <img align="middle" src="assets/labels/fsdrive.svg" alt="FSDrive"> · Trajectory planning
 
-A single-GPU reimplementation connects nuScenes-mini, visual token extraction, LoRA fine-tuning, and vLLM inference. In evaluation, Qwen2-VL returned bounding boxes where the planner expected waypoint tokens. <a href="https://salmanimransyed.com/#research"><img align="middle" src="assets/labels/research-notes.svg" alt="Research notes"></a>
+> A single-GPU reimplementation connects nuScenes-mini, visual token extraction, LoRA fine-tuning, and vLLM inference. In evaluation, Qwen2-VL returned bounding boxes where the planner expected waypoint tokens. <a href="https://salmanimransyed.com/#research"><img align="middle" src="assets/labels/research-notes.svg" alt="Research notes"></a>
 
 <img align="middle" src="assets/labels/gesture-anticipation.svg" alt="Gesture anticipation"> · Sequence data
 
-A motion-triggered recorder captures hand landmarks before a rock-paper-scissors reveal. A finger-geometry classifier handles variations of paper and scissors that the built-in recognizer missed. <a href="https://salmanimransyed.com/#projects"><img align="middle" src="assets/labels/project-overview.svg" alt="Project overview"></a>
+> A motion-triggered recorder captures hand landmarks before a rock-paper-scissors reveal. A finger-geometry classifier handles variations of paper and scissors that the built-in recognizer missed. <a href="https://salmanimransyed.com/#projects"><img align="middle" src="assets/labels/project-overview.svg" alt="Project overview"></a>
 
 ## <img src="assets/skills.svg" width="500" height="42" alt="Technical skills">
 
-<img src="assets/stack.svg" width="720" height="300" alt="$ stack --list: Languages: Python · JavaScript · TypeScript · C · Java · SQL · Bash; Vision and ML: PyTorch · TensorFlow · OpenCV · scikit-learn · MediaPipe · Hugging Face; Data: NumPy · pandas · Matplotlib; Web: React · Next.js · Django · PostgreSQL; Embedded: NVIDIA Jetson Nano · JetRacer · Arduino; Development and hosting: Git · Linux · SSH · Google Colab · Kaggle · Vercel · Netlify">
+~~~text
+$ stack --list
+├─ Languages
+│  Python · JavaScript · TypeScript · C · Java · SQL · Bash
+├─ Vision and ML
+│  PyTorch · TensorFlow · OpenCV · scikit-learn · MediaPipe · Hugging Face
+├─ Data
+│  NumPy · pandas · Matplotlib
+├─ Web
+│  React · Next.js · Django · PostgreSQL
+├─ Embedded
+│  NVIDIA Jetson Nano · JetRacer · Arduino
+└─ Development and hosting
+   Git · Linux · SSH · Google Colab · Kaggle · Vercel · Netlify
+~~~
 
 ## <img src="assets/learning.svg" width="500" height="42" alt="Currently learning">
 
