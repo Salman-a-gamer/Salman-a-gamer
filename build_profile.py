@@ -4,45 +4,15 @@ Edit the CONTENT section, run:  python build_profile.py
 """
 import math
 from pathlib import Path
-from xml.sax.saxutils import escape
-
-# ---------------- CONTENT (edit these) ----------------
-NAME = "Salman Imran Syed"
-TITLE = "salman \u2014 zsh \u2014 90\u00d726"
-COMMAND = "neofetch --profile"
-EDU = "KITSW, Warangal \u00b7 B.Tech IT '28"
-
-STACK = [
-    ("Lang",     "Python \u00b7 C \u00b7 Java \u00b7 JavaScript \u00b7 TypeScript \u00b7 SQL \u00b7 Bash"),
-    ("AI / ML",  "PyTorch \u00b7 TensorFlow \u00b7 scikit-learn \u00b7 Hugging Face \u00b7 OpenCV"),
-    ("Vision",   "YOLO \u00b7 MediaPipe \u00b7 VLMs \u00b7 LoRA \u00b7 vLLM"),
-    ("Data",     "NumPy \u00b7 Pandas \u00b7 Matplotlib"),
-    ("Embedded", "Jetson Nano \u00b7 JetRacer \u00b7 Arduino"),
-    ("Web",      "React \u00b7 Next.js \u00b7 Django \u00b7 PostgreSQL"),
-    ("Tools",    "Git \u00b7 Linux \u00b7 Kaggle \u00b7 Colab \u00b7 Vercel"),
-]
-HIGHLIGHTS = [
-    ("Oct '26",  "\u2605 1st Place \u00b7 India's First Tricity Hackathon"),
-    ("NITW '26", "Research Intern \u00b7 vision-language driving"),
-    ("KITSW",    "Organizer \u00b7 LLM workshop, 140+ students"),
-]
-REACH = [
-    ("LinkedIn", "linkedin.com/in/salman-imran-syed"),
-    ("GitHub",   "github.com/Salman-a-gamer"),
-    ("Web",      "salmanimransyed.com"),
-    ("Mail",     "salmanimransyed@gmail.com"),
-]
-FOOTER = "open to AI / ML research & software internships"
-UPDATED = "last updated 01 Dec 2026"
 
 # ---------------- COLORS ----------------
 BG, BAR = "#0d1117", "#161b22"
 TEXT, MUTED = "#e6edf3", "#8b949e"
 ACCENT, LABEL, LINK, GREEN = "#F2B705", "#7dd3fc", "#7dd3fc", "#34d399"
 
-W, H = 1040, 580
+W, H = 420, 370
 FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace"
-LX, VX = 420, 516  # label x, value x
+
 
 # ---------------- PIXEL ART: car + 6 waypoints ----------------
 CELL, OX, OY = 12, 38, 118
@@ -104,62 +74,25 @@ def rect(x, y, w, h, fill, extra=""):
 art = []
 for (c, r), col in grid.items():
     art.append(rect(OX+c*CELL, OY+r*CELL, CELL-1, CELL-1, col))
+route = "M" + " L".join(f"{OX+c*CELL+5} {OY+r*CELL+5}" for c, r in line)
+art.append(f'<path class="trace" d="{route}" pathLength="1" fill="none" stroke="{GREEN}" stroke-width="2"/>')
 for c, r, a in wp:
     art.append(rect(OX+c*CELL, OY+r*CELL, CELL-1, CELL-1, ACCENT, f'opacity="{a:.2f}"'))
 art.append(hardware())
 
-# ---------------- TEXT ----------------
-out = []
-def t(x, y, content, fill=TEXT, size=13, weight="normal", anchor="start"):
-    out.append(f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(content)}</text>')
-
-def prompt(y, tail, tail_fill=TEXT, cursor=''):
-    out.append(f'<path d="M31 {y-5}h12M38 {y-10}l6 5-6 5" stroke="{LABEL}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    t(56, y, "~", ACCENT, weight="bold")
-    out.append(f'<text x="72" y="{y}" fill="{tail_fill}" font-size="13" font-weight="bold">{escape(tail)}{cursor}</text>')
-
-prompt(66, COMMAND)
-t(LX, 94, NAME, ACCENT, 22, "bold")
-out.append(f'<line x1="{LX}" y1="104" x2="{W-30}" y2="104" stroke="#30363d"/>')
-t(38, 463, "JETRACER / ONBOARD INFERENCE", LABEL, 13, "bold")
-t(38, 485, "6 waypoints   ·   ~30 FPS", TEXT, 14)
-t(LX, 120, "Education", LABEL, weight="bold"); t(VX, 120, EDU)
-
-y = 148
-t(LX, y, "~/stack", MUTED, 12, "bold")
-for k, v in STACK:
-    y += 17.5; t(LX, y, k, LABEL, weight="bold"); t(VX, y, v)
-y += 30
-t(LX, y, "~/highlights", MUTED, 12, "bold")
-for k, v in HIGHLIGHTS:
-    y += 17.5; t(LX, y, k, LABEL, weight="bold"); t(VX, y, v, TEXT)
-y += 30
-t(LX, y, "~/reach", MUTED, 12, "bold")
-for k, v in REACH:
-    y += 17.5
-    t(LX, y, k, LABEL, weight="bold")
-    url = ("mailto:" if k == "Mail" else "https://") + v
-    out.append(f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">')
-    t(VX, y, v, LINK)
-    out.append("</a>")
-
-fy = H - 28
-prompt(fy, FOOTER, cursor=f'<tspan class="cur" fill="{GREEN}"> \u2588</tspan>')
-t(W-30, fy, UPDATED, MUTED, 11.5, anchor="end")
-
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal-style profile of {escape(NAME)}">
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="JetRacer tracing its predicted path">
 <style>
   text {{ font-family: {FONT}; white-space: pre; }}
-  .cur {{ animation: blink 1.1s steps(1) infinite; }}
-  @keyframes blink {{ 50% {{ fill: transparent; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .cur {{ animation: none; }} }}
+  @media (prefers-reduced-motion: no-preference) {{
+    .trace {{ stroke-dasharray: 1; animation: plot 1050ms ease-out both; }}
+  }}
+  @keyframes plot {{ from {{ stroke-dashoffset: 1; }} to {{ stroke-dashoffset: 0; }} }}
 </style>
 <rect width="{W}" height="{H}" rx="12" fill="{BG}" stroke="#30363d"/>
 <path d="M0 12a12 12 0 0 1 12-12h{W-24}a12 12 0 0 1 12 12v32H0z" fill="{BAR}"/>
 <circle cx="24" cy="22" r="6.5" fill="#ff5f56"/><circle cx="44" cy="22" r="6.5" fill="#ffbd2e"/><circle cx="64" cy="22" r="6.5" fill="#27c93f"/>
-<text x="{W/2}" y="26" fill="{MUTED}" font-size="12" text-anchor="middle">{escape(TITLE)}</text>
-{chr(10).join(art)}
-{chr(10).join(out)}
+<g transform="translate(0 -67)">{chr(10).join(art)}</g>
+
 </svg>'''
 output = Path(__file__).resolve().parent / "assets" / "profile.svg"
 output.write_text(svg, encoding="utf-8")
