@@ -198,12 +198,3 @@ for name in ("~/Portfolio", "~/Resume", "~/LinkedIn", "~/Email", "Hardware and t
 for name, detail in (("JetRacer", "Edge inference"), ("Sahi-GST", "Invoice review"),
                      ("FSDrive", "Trajectory planning"), ("Gesture anticipation", "Sequence data")):
     label(name, ACCENT, 15, detail)
-
-# Preserve the original character spacing and slashes from the supplied artwork.
-from base64 import b64encode
-lettering = b64encode(output.with_name("salman-lettering.png").read_bytes()).decode("ascii")
-card = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="166" viewBox="0 0 1040 166">
-<rect width="1040" height="166" rx="8" fill="#000"/>
-<image x="0" y="0" width="1040" height="166" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{lettering}"/>
-</svg>'''
-output.with_name("name-card.svg").write_text(card, encoding="utf-8")
